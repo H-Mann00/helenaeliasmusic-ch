@@ -17,8 +17,9 @@ hero_image_alt: "Helena und Elias lächeln gemeinsam im Freien, Elias hält eine
 booking_button: "Anfragen / Buchen"
 
 # Testimonials
-testimonials_label: Was unsere Gäste sagen
-testimonials_title: Bisherige Rückmeldungen
+testimonials_title: Liebe Worte
+testimonials_more: Weiterlesen
+testimonials_less: Weniger anzeigen
 
 # Introduction
 intro_label: Wer wir sind

@@ -294,7 +294,7 @@ nav.scrolled {
 
 .testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   margin-top: 48px;
   text-align: left;
@@ -304,7 +304,16 @@ nav.scrolled {
   border: 1px dashed var(--neutral-light);
   border-radius: var(--radius);
   padding: 36px 32px 28px;
+  align-self: start;
 }
+.testimonial-icon {
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.testimonial-icon svg { height: 56px; width: auto; display: block; margin: 0 auto; }
+.testimonial-icon.icon-rings svg { height: 40px; }
+.testimonial-icon.icon-saloon svg { height: 46px; }
+.testimonial-icon.icon-cake svg { height: 48px; }
 .testimonial-card blockquote {
   font-family: var(--font-serif);
   font-style: italic;
@@ -313,14 +322,52 @@ nav.scrolled {
   color: var(--charcoal-soft);
   margin-bottom: 18px;
 }
+/* Only clamp when JS is available to offer the "read more" toggle */
+.js .testimonial-card:not(.is-open) blockquote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+/* Fade the last lines so it's clear the text continues */
+.js .testimonial-card.is-truncated:not(.is-open) blockquote {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
 .testimonial-card figcaption {
   font-size: 0.85rem;
   color: var(--neutral);
 }
+.testimonial-toggle {
+  margin-top: 14px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--charcoal-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.testimonial-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.testimonial-toggle[aria-expanded="true"]::after { transform: rotate(-135deg); }
 
+/* Three cards side by side get too narrow on tablets — stack them instead */
+@media (max-width: 1000px) {
+  .testimonial-grid { grid-template-columns: 1fr; max-width: 640px; margin-left: auto; margin-right: auto; }
+}
 @media (max-width: 700px) {
   .testimonials { padding: 64px 24px; }
-  .testimonial-grid { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
