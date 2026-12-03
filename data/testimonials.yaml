@@ -1,27 +1,45 @@
 # Real client testimonials for the homepage "Testimonials" section.
 #
-# This file ships EMPTY on purpose. As long as it's empty, the whole
-# Testimonials section is skipped on the homepage (see layouts/index.html) —
-# so nothing fake or placeholder ever gets published.
+# If this file is empty, the whole Testimonials section is skipped on the
+# homepage (see layouts/index.html) — nothing fake or placeholder is published.
 #
-# To bring the section back: uncomment/add entries below, one per quote,
-# in whichever language the client actually wrote it (don't translate their
-# words for them — just use their real sentence as given). Each entry needs
-# exactly two fields:
-#
-#   quote:       the testimonial text itself, without quotation marks
-#                (the design adds its own curly quotes automatically)
-#   attribution: who it's from, in the style "Name — Event Type, Location"
-#
-# Example (remove the leading "# " from each line to activate):
-#
-# - quote: "Helena and Elias made our wedding reception feel effortless — guests were still talking about them weeks later."
-#   attribution: "Sarah & Tom — Wedding, Zürich"
-#
-# - quote: "Exactly the warm, unobtrusive background music our dinner needed."
-#   attribution: "Markus B. — Corporate Dinner, Basel"
-#
-# You can add as many as you like; they lay out two per row on desktop,
-# stacked on mobile. Only real quotes from real past clients — see the
-# project brief for why (booking-focused sites lose trust fast over faked
-# social proof).
+# Each entry has:
+#   quote:       one text per site language (de / en / pt-br), without
+#                quotation marks (the design adds curly quotes itself).
+#                The original wording is marked in a comment; the other
+#                languages are translations.
+#   icon:        optional, name of a file in layouts/partials/icons/ (rings, saloon, cake)
+#   attribution: one line per language, e.g. "Name — Event Type"
+
+- # Original: English
+  icon: rings
+  quote:
+    en: "Elias and Helena performed at our wedding during the reception, and everyone loved them! We couldn’t be happier with our choice. They perfectly got the vibe of our guests and the wedding! Helena’s lovely voice and Elias’ guitar skills created a great atmosphere, where everyone gathered around them, sang along, and enjoyed their performance. We chose the repertoire together, and they really delivered a fun, heartwarming moment we won’t forget. We can highly recommend them to any couples wanting to have a beautiful and meaningful moment with their guests."
+    de: "Elias und Helena haben an unserer Hochzeit während des Empfangs gespielt, und alle waren begeistert! Wir könnten mit unserer Wahl nicht glücklicher sein. Sie haben die Stimmung unserer Gäste und der Hochzeit perfekt getroffen! Helenas wunderschöne Stimme und Elias’ Gitarrenspiel sorgten für eine tolle Atmosphäre: Alle versammelten sich um die beiden, sangen mit und genossen den Auftritt. Das Repertoire haben wir gemeinsam ausgewählt, und die beiden haben einen unterhaltsamen, herzerwärmenden Moment geschaffen, den wir nie vergessen werden. Wir können sie jedem Brautpaar wärmstens empfehlen, das einen schönen und bedeutungsvollen Moment mit seinen Gästen erleben möchte."
+    pt-br: "Elias e Helena tocaram no nosso casamento, durante a recepção, e todos adoraram! Não poderíamos estar mais felizes com a nossa escolha. Eles captaram perfeitamente o clima dos nossos convidados e do casamento! A voz encantadora da Helena e o talento do Elias ao violão criaram uma atmosfera incrível: todos se reuniram ao redor deles, cantaram junto e curtiram a apresentação. Escolhemos o repertório juntos, e eles realmente entregaram um momento divertido e emocionante que nunca vamos esquecer. Recomendamos de todo o coração a qualquer casal que queira viver um momento lindo e especial com seus convidados."
+  attribution:
+    en: "Frank & Laura — Wedding"
+    de: "Frank & Laura — Hochzeit"
+    pt-br: "Frank & Laura — Casamento"
+
+- # Original: German
+  icon: saloon
+  quote:
+    de: "Helena & Elias – Musik, die berührt. 🖤 Bereits an zwei Anlässen vor unserer grossen Abschluss-Sause haben Helena & Elias unsere Gäste mit ihrer Musik verzaubert. Grosse Hits, auf ihre ganz eigene Art interpretiert, Helenas unglaublich schöne, klare Stimme und das harmonische Zusammenspiel der beiden sorgten für besondere Gänsehautmomente. Auch an unserer Abschluss-Sause haben sie uns musikalisch auf einen unvergesslichen Abend eingestimmt – ihre Interpretation von «Skyfall» war dabei ein ganz besonderer Gänsehautmoment. Danke euch beiden, dass ihr mit eurer Musik ein Teil der Geschichte von Mänis Saloon geworden seid und unseren Abschied so besonders gemacht habt."
+    en: "Helena & Elias – Musik, die berührt. 🖤 At two events before our big farewell party, Helena & Elias already enchanted our guests with their music. Big hits, interpreted in their very own way, Helena’s incredibly beautiful, clear voice and the harmonious interplay of the two gave us special goosebump moments. At our farewell party, too, they set the mood for an unforgettable evening – their rendition of “Skyfall” was a truly special goosebump moment. Thank you both for becoming part of the story of Mänis Saloon with your music and for making our farewell so special."
+    pt-br: "Helena & Elias – Musik, die berührt. 🖤 Em dois eventos antes da nossa grande festa de despedida, Helena & Elias já haviam encantado nossos convidados com a sua música. Grandes sucessos interpretados do jeito único deles, a voz incrivelmente linda e clara da Helena e a sintonia entre os dois nos deram momentos de arrepiar. Na nossa festa de despedida, eles também nos prepararam musicalmente para uma noite inesquecível – a interpretação de “Skyfall” foi um momento de arrepio muito especial. Obrigado, vocês dois, por terem se tornado parte da história do Mänis Saloon com a sua música e por tornarem a nossa despedida tão especial."
+  attribution:
+    en: "The Saloon Crew — Mänis Saloon"
+    de: "Eure Saloon Crew — Mänis Saloon"
+    pt-br: "A equipe do Saloon — Mänis Saloon"
+
+- # Original: German
+  icon: cake
+  quote:
+    de: "Das Duo Helena und Elias hat mir und meinen Gästen an meinem Geburtstagsfest mit ihrer Musik einen unvergesslichen Tag geschenkt. Mit Helenas wunderschöner Stimme und den einfühlsamen Gitarrenklängen von Elias haben sie das Fest bereichert und zu einem kulturellen Erlebnis gemacht, das noch lange in uns allen nachklingt. Ich danke den beiden von ganzem Herzen für ihren berührenden Auftritt. ❤️😘"
+    en: "With their music, the duo Helena and Elias gave me and my guests an unforgettable day at my birthday party. With Helena’s beautiful voice and Elias’ sensitive guitar playing, they enriched the celebration and turned it into a cultural experience that will resonate with all of us for a long time. I thank them both from the bottom of my heart for their moving performance. ❤️😘"
+    pt-br: "Com a sua música, o duo Helena e Elias deu a mim e aos meus convidados um dia inesquecível na minha festa de aniversário. Com a voz maravilhosa da Helena e os acordes sensíveis do violão do Elias, eles enriqueceram a festa e a transformaram numa experiência cultural que vai ecoar em todos nós por muito tempo. Agradeço aos dois de todo o coração pela apresentação tão emocionante. ❤️😘"
+  attribution:
+    en: "Katharina B. — 70th Birthday"
+    de: "Katharina B. — 70. Geburtstag"
+    pt-br: "Katharina B. — Aniversário de 70 anos"

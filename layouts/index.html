@@ -17,28 +17,6 @@
     </div>
   </section>
 
-  <!-- Testimonials
-       Sourced from data/testimonials.yaml. That file ships empty on purpose —
-       this whole section is skipped until it has at least one real entry, so
-       nothing fake ever gets published. Add real client quotes there and this
-       section reappears automatically; no template changes needed. -->
-  {{ $testimonials := hugo.Data.testimonials }}
-  {{ if $testimonials }}
-  <section class="testimonials reveal">
-    <p class="eyebrow">{{ i18n "testimonials_label" }}</p>
-    <h2 class="section-title">{{ i18n "testimonials_title" }}</h2>
-
-    <div class="testimonial-grid">
-      {{ range $testimonials }}
-      <figure class="testimonial-card">
-        <blockquote>&ldquo;{{ .quote }}&rdquo;</blockquote>
-        <figcaption>{{ .attribution }}</figcaption>
-      </figure>
-      {{ end }}
-    </div>
-  </section>
-  {{ end }}
-
   <!-- Introduction -->
   <section class="intro reveal">
     <div class="intro-image">
@@ -101,6 +79,45 @@
       <img src="/img/home/events-wedding.jpg" alt="{{ i18n "music_image_alt" }}" loading="lazy">
     </div>
   </section>
+
+  <!-- Testimonials
+       Sourced from data/testimonials.yaml. That file ships empty on purpose —
+       this whole section is skipped until it has at least one real entry, so
+       nothing fake ever gets published. Add real client quotes there and this
+       section reappears automatically; no template changes needed. -->
+  {{ $testimonials := hugo.Data.testimonials }}
+  {{ if $testimonials }}
+  <section class="testimonials reveal">
+    <h2 class="section-title">{{ i18n "testimonials_title" }}</h2>
+
+    <div class="testimonial-grid">
+      {{ range $testimonials }}
+      {{ $lang := site.Language.Lang }}
+      <figure class="testimonial-card">
+        {{ with .icon }}<div class="testimonial-icon icon-{{ . }}">{{ partial (printf "icons/%s.html" .) . }}</div>{{ end }}
+        <blockquote>&ldquo;{{ or (index .quote $lang) (index .quote "en") }}&rdquo;</blockquote>
+        <figcaption>{{ or (index .attribution $lang) (index .attribution "en") }}</figcaption>
+        <button type="button" class="testimonial-toggle" aria-expanded="false" hidden
+                data-more="{{ i18n "testimonials_more" }}" data-less="{{ i18n "testimonials_less" }}">{{ i18n "testimonials_more" }}</button>
+      </figure>
+      {{ end }}
+    </div>
+    <script>
+      document.querySelectorAll('.testimonial-card').forEach(function (card) {
+        var q = card.querySelector('blockquote');
+        var btn = card.querySelector('.testimonial-toggle');
+        if (q.scrollHeight <= q.clientHeight + 1) return; // short enough, no toggle
+        btn.hidden = false;
+        card.classList.add('is-truncated');
+        btn.addEventListener('click', function () {
+          var open = card.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open);
+          btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+        });
+      });
+    </script>
+  </section>
+  {{ end }}
 
   <!-- About -->
   <section class="about reveal">

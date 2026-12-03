@@ -17,8 +17,9 @@ hero_image_alt: "Helena and Elias smiling together outdoors, Elias holding an ac
 booking_button: "Enquire / Book Us"
 
 # Testimonials
-testimonials_label: What Clients Say
-testimonials_title: Kind words, so far
+testimonials_title: Kind words
+testimonials_more: Read more
+testimonials_less: Show less
 
 # Introduction
 intro_label: Who We Are

@@ -17,8 +17,9 @@ hero_image_alt: "Helena e Elias sorrindo juntos ao ar livre, Elias segurando um 
 booking_button: "Consultar / Reservar"
 
 # Testimonials
-testimonials_label: O Que Dizem Nossos Clientes
-testimonials_title: Algumas palavras gentis
+testimonials_title: Palavras carinhosas
+testimonials_more: Ler mais
+testimonials_less: Mostrar menos
 
 # Introduction
 intro_label: Quem Somos
